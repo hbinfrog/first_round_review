@@ -1,0 +1,66 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\title{北京高考高三一轮复习讲义}
+%\subtitle{Elegant\LaTeX\ 经典之作}
+
+\author{黄彬}
+% \institute{Elegant\LaTeX\ Program}
+% \date{2026/5/1}
+\version{1.0}
+% \bioinfo{自定义}{信息}
+
+\extrainfo{\textcolor{red}{\bfseries 本讲义的题目来源：2025海淀期中是指2025年11月的海淀区上学期期中考试，2026海淀期末是指2026年1月的海淀区上学期期末考试，2026海淀一模是指2026年4月的海淀区第一次模拟考试，2026海淀二模是指2026年5月的海淀区第二次模拟考试}}
+
+\setcounter{tocdepth}{3}
+
+\logo{logo.png}
+\cover{cover.png}
+
+% 本文档命令
+\usepackage{array}
+\newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}}
+
+%修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+\usepackage{cprotect}
+
+\addbibresource[location=local]{reference.bib} % 参考文献，不要删除
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{解析几何解答题}
+\input{./chapters/解析几何解答题/入题思路.tex}
+
+\input{./chapters/解析几何解答题/条件翻译.tex}
+
+\input{./chapters/解析几何解答题/定值定点与非对称韦达.tex}
+
+\input{./chapters/解析几何解答题/练习题目.tex}
+
+
+
+
+\chapter{导数}
+
+\input{./chapters/导数/切线.tex}
+\input{./chapters/导数/函数单调性.tex}
+\input{./chapters/导数/初等函数性质.tex}
+\input{./chapters/导数/零点.tex}
+\input{./chapters/导数/不等式.tex}
+\input{./chapters/导数/三角函数.tex}
+
+
+
+
+
+
+
+\end{document}

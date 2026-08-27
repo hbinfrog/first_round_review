@@ -6,8 +6,7 @@
 \noindent（1）直线与$y=\frac{y_1}{x_1 + 2}(x + 2)$或者$x = 4$交于点$P$，求点$P$坐标 \\
 （2）直线$y = \frac{y_0}{x_0}x$与直线$y = \frac{2(2y_0 - 3)}{x_0}x + 3$交于点$Q$，求点$Q$坐标 \\
 （3）过点$A(-2, 0)$斜率为$k$的直线与椭圆$\frac{x^2}{4} + y^2 = 1$交于另一点$B$，求点$B$坐标 \\
-（4）中点坐标公式、与椭圆相关的中点处理
-
+（4）中点坐标公式、与椭圆相关的中点处理\\
 举个例子：$\frac{x^2}{4} + y^2 = 1$，直线$y = x+ 1$上有一点$M$，射线$OM$与椭圆交于点$N$，若$M$是$ON$的中点，求点$M$的坐标
 
 \begin{example} % 设线、中点处理
@@ -60,21 +59,15 @@
 
 
 
-\subsection{斜率}
+\subsection{斜率和角度}
 \noindent（1）两直线平行：直线斜率$k_1 = k_2$，需要单独考虑可能存在的直线斜率不存在的情况 \\
 （2）$A, B, C$三点共线：$k_{AB} = k_{AC} = k_{BC}$ \\
-（3）两直线垂直：直线斜率$k_1 \cdot k_2 = -1$，需要单独考虑可能存在的直线斜率不存在的情况 \\
+（3）两直线垂直：直线斜率$k_1 \cdot k_2 = -1$，需要单独考虑可能存在的直线斜率不存在的情况；或者用向量的数量积等于0 \\
 （4）两直线的倾斜角互余：直线斜率$k_1 \cdot k_2 = 1$，需要单独考虑可能存在的直线斜率不存在的情况 \\
 （5）两直线的倾斜角互补、两直线关于$y$轴对称、两直线关于$x$轴对称：直线斜率$k_1 + k_2 = 0$ ，需要单独考虑可能存在的直线斜率不存在的情况\\
 （6）两向量$\overrightarrow{a}$ 与 $\overrightarrow{b}$的夹角为锐角：$\overrightarrow{a}\cdot\overrightarrow{b}>0$，钝角反之\\
-
-
-
-\begin{example}
-（2023北京高考）已知椭圆 $E:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a>b>0)$ 的离心率为 $\frac{\sqrt{5}}{3}$，$A,C$ 分别是 $E$ 的上、下顶点，$B,D$ 分别是 $E$ 的左、右顶点，$\lvert AC\rvert=4$.\\
-(1) 求 $E$ 的方程；\\
-(2) 设 $P$ 为第一象限内 $E$ 上的动点，直线 $PD$ 与直线 $BC$ 交于点 $M$，直线 $PA$ 与直线 $y=-2$ 交于点 $N$. 求证：$MN\parallel CD$.
-\end{example}
+（7）等腰直角三角形 $ABC$：以 $\angle A$ 为直角为例，取斜边 $BC$ 的中点为 $D$，则$AB\perp AC,AD \perp BC$，或者$AB \perp AC, \vert AB \vert  = \vert AC \vert$\\
+（8）直角三角形中的特殊角如$30^\circ$、$60^\circ$：以 $\angle A$ 为直角为例，若$\angle B = 30^\circ$，则$\tan B = \frac{\vert AC \vert }{\vert AB \vert}= \frac{\sqrt{3}}{3}$ \\
 
 
 \begin{example} % 直线引入，直线相交求交点，三点共线
@@ -99,6 +92,28 @@
 （2025朝阳二模）已知椭圆 $E:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a>b>0)$ 的焦距为 $2$，且过点 $(0,\sqrt{3})$。\\
 （1）求椭圆 $E$ 的方程；\\
 （2）设直线 $y=kx+2\ (k<0)$ 与椭圆 $E$ 交于不同的两点 $A,B$，直线 $y=x$ 与直线 $AB$ 交于点 $N$。若 $\angle AON=\angle BON$（$O$ 为坐标原点），求 $k$ 的值。
+\end{example}
+
+\begin{example} % 直线或者动点，距离公式，等腰直角三角形
+（2026海淀期末）已知椭圆 $E:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a>b>0)$ 的左顶点为 $A$，请从下面条件中任选两个作为已知.\\
+条件①：椭圆 $E$ 的离心率为 $\frac{1}{2}$；\\
+条件②：椭圆 $E$ 经过点 $(0,\sqrt{3})$；\\
+条件③：点 $A$ 到椭圆 $E$ 的左焦点的距离为 $1$.\\
+（1）求椭圆 $E$ 的方程；\\
+（2）过点 $A$ 的直线 $l$ 与椭圆 $E$ 的另一个交点为 $P$，$l$ 与 $y$ 轴交于点 $M$. 过点 $P$ 作 $l$ 的垂线交直线 $x=2$ 于点 $N$. 若 $\triangle PMN$ 是等腰直角三角形，求 $l$ 的斜率.
+\end{example}
+
+\begin{example} % 弦长公式、动点在直线上，韦达定理求坐标
+（2026西城期末）已知椭圆 $E:\frac{x^2}{2} + y^2 = 1$ 的上顶点为 $A$，动点 $B$ 为 $x$ 轴正半轴上的一点，过点 $A$ 作 $AB$ 的垂线交椭圆 $E$ 于另一点 $C$.\\
+(1) 当直线 $AC$ 经过椭圆的左焦点时，求点 $B$ 的坐标；\\
+(2) 是否存在点 $B$，分别使 $\angle ACB = 30^{\circ}$、$45^{\circ}$ 和 $60^{\circ}$？说明理由。 
+
+\end{example}
+
+\begin{example} 
+（2025海淀二模）已知椭圆 $C:\frac{x^2}{6}+\frac{y^2}{2}=1$。设直线 $l:y=x+m$ 交椭圆 $C$ 于不同的两点 $A,B$，与 $y$ 轴交于点 $P$。\\
+（1）当 $m=0$ 时，求 $\lvert AB\rvert$ 的值；\\
+（2）若点 $Q$ 满足 $\lvert PQ\rvert=3$ 且 $\lvert QA\rvert=\lvert QB\rvert$，求 $\angle AQB$ 的大小。
 \end{example}
 
 
@@ -177,40 +192,6 @@ $S_{\triangle DEN}=3S_{\triangle AEM}$，求直线 $AD$ 的斜率。
 \end{example}
 
 
-
-
-
-
-
-
-
-\subsection{特殊三角形}
-\noindent （1）等腰三角形$ABC$：以 $\angle A$ 为顶角为例，取边 $BC$ 的中点为 $D$， 则$AD \perp BC$，或者$\vert AB \vert  = \vert AC \vert$\\
-（2）等腰直角三角形 $ABC$：以 $\angle A$ 为直角为例，取斜边 $BC$ 的中点为 $D$，则$AB\perp AC,AD \perp BC$，或者$AB \perp AC, \vert AB \vert  = \vert AC \vert$\\
-（3）直角三角形中的特殊角如$30^\circ$、$60^\circ$：以 $\angle A$ 为直角为例，若$\angle B = 30^\circ$，则$\tan B = \frac{\vert AC \vert }{\vert AB \vert}= \frac{\sqrt{3}}{3}$ \\
-
-
-\begin{example} % 直线或者动点，距离公式，等腰直角三角形
-（2026海淀期末）已知椭圆 $E:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a>b>0)$ 的左顶点为 $A$，请从下面条件中任选两个作为已知.\\
-条件①：椭圆 $E$ 的离心率为 $\frac{1}{2}$；\\
-条件②：椭圆 $E$ 经过点 $(0,\sqrt{3})$；\\
-条件③：点 $A$ 到椭圆 $E$ 的左焦点的距离为 $1$.\\
-（1）求椭圆 $E$ 的方程；\\
-（2）过点 $A$ 的直线 $l$ 与椭圆 $E$ 的另一个交点为 $P$，$l$ 与 $y$ 轴交于点 $M$. 过点 $P$ 作 $l$ 的垂线交直线 $x=2$ 于点 $N$. 若 $\triangle PMN$ 是等腰直角三角形，求 $l$ 的斜率.
-\end{example}
-
-\begin{example} % 弦长公式、动点在直线上，韦达定理求坐标
-（2026西城期末）已知椭圆 $E:\frac{x^2}{2} + y^2 = 1$ 的上顶点为 $A$，动点 $B$ 为 $x$ 轴正半轴上的一点，过点 $A$ 作 $AB$ 的垂线交椭圆 $E$ 于另一点 $C$.\\
-(1) 当直线 $AC$ 经过椭圆的左焦点时，求点 $B$ 的坐标；\\
-(2) 是否存在点 $B$，分别使 $\angle ACB = 30^{\circ}$、$45^{\circ}$ 和 $60^{\circ}$？说明理由。 
-
-\end{example}
-
-\begin{example} 
-（2025海淀二模）已知椭圆 $C:\frac{x^2}{6}+\frac{y^2}{2}=1$。设直线 $l:y=x+m$ 交椭圆 $C$ 于不同的两点 $A,B$，与 $y$ 轴交于点 $P$。\\
-（1）当 $m=0$ 时，求 $\lvert AB\rvert$ 的值；\\
-（2）若点 $Q$ 满足 $\lvert PQ\rvert=3$ 且 $\lvert QA\rvert=\lvert QB\rvert$，求 $\angle AQB$ 的大小。
-\end{example}
 
 
 

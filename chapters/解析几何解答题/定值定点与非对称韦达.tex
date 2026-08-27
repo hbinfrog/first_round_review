@@ -1,12 +1,136 @@
 % !TeX root = ../../elegantbook-cn.tex
 \section{定值定点与非对称韦达}
+这部分内容会比较难，但是前面讲过的入题思路和条件翻译在这一节同样适用，该怎么翻译就怎么翻译，只是我们需要处理的结果需要“再加工”
+
+
+\subsection{非对称韦达}
+在前面的章节中，我们讲解了设直线运用韦达定理解决解析几何问题的思路，涉及的题目求出的结果全都是关于$x_1 + x_2, x_1x_2$或者$y_1y_2,y_1 + y_2$的对称结构，但是我们看下面这个问题：
+\begin{tcolorbox}[
+  enhanced,
+  breakable,
+  title={问题引入},
+  colback=structurecolor!5,
+  colframe=structurecolor,
+  colbacktitle=structurecolor,
+  coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.5pt,
+  arc=1mm,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+]
+已知
+\[
+y_1+y_2=-\frac{4n}{n^2+2},\qquad
+y_1y_2=\frac{2}{n^2+2},
+\]
+且$y_1\neq y_2$。求证：$\dfrac{ny_1y_2+y_1}{y_1-y_2}$的值恒为$\dfrac{1}{2}$。
+\end{tcolorbox}
+
+这个式子的分子中单独出现了$y_1$，分母又是$y_1-y_2$，它们都不是关于$y_1,y_2$的对称式，因而不能直接利用韦达定理整体代入。处理这类式子时，通常需要进行\textbf{和积转换}，或者\textbf{将非对称结构转化为对称结构}。
+
+\medskip
+\noindent{\bfseries\color{structurecolor}方法一：和积转换}
+
+韦达定理能够直接提供两根之和$y_1+y_2$与两根之积$y_1y_2$。因此，当已知条件中同时出现$y_1+y_2$、$y_1y_2$以及参数$n$时，可以先比较两个已知式，寻找“和”与“积”之间的联系。
+\[
+ny_1y_2
+=\frac{2n}{n^2+2}
+=-\frac{1}{2}(y_1+y_2).
+\]
+这一步将含参数$n$的乘积$ny_1y_2$转化成了两根之和。在两个韦达关系之间建立联系，将其代入原式，得
+\[
+\frac{ny_1y_2+y_1}{y_1-y_2}=\frac{-\frac{1}{2}(y_1+y_2)+y_1}{y_1-y_2}=\frac{\frac{1}{2}(y_1-y_2)}{y_1-y_2}=\frac{1}{2}.
+\]
+\medskip
+\noindent{\bfseries\color{structurecolor}方法二：非对称变对称}
+
+题目已经给出了定值$\frac{1}{2}$，因此可以将原式与$\frac{1}{2}$作差：
+\[
+\frac{ny_1y_2+y_1}{y_1-y_2}-\frac{1}{2}=\frac{ny_1y_2+\frac{1}{2}(y_1+y_2)}{y_1-y_2}
+\]
+原式经过作差后，分子由非对称式变成了对称式。此时可以直接代入韦达定理：
+\[
+ny_1y_2+\frac{1}{2}(y_1+y_2)
+=\frac{2n}{n^2+2}
+-\frac{2n}{n^2+2}
+=0.
+\]
+所以
+\[
+\frac{ny_1y_2+y_1}{y_1-y_2}=\frac{1}{2}.
+\]
+这种方法的关键是：当已知需要证明的定值时，可以将原式与该定值作差，再通过通分、整理，设法使分子转化为关于两根之和与两根之积的对称式。若整理后的分子可以由韦达定理证明为$0$，原结论也就得到了证明。
+
+接下来，我们再看一个例子。
+
+\begin{tcolorbox}[
+  enhanced,
+  breakable,
+  title={问题引入},
+  colback=structurecolor!5,
+  colframe=structurecolor,
+  colbacktitle=structurecolor,
+  coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.5pt,
+  arc=1mm,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+]
+已知
+\[
+x_1+x_2=\frac{32k^2}{3+4k^2},
+\qquad
+x_1x_2=\frac{64k^2-12}{3+4k^2}.
+\]
+证明：$\dfrac{3(x_1-x_2)}{x_1x_2-x_1-4x_2+4}$为定值，并求出该定值。
+\end{tcolorbox}
+
+这个问题相对棘手。首先，两根之和与两根之积之间看不出明显的转换关系，因此方法一难以直接使用；其次，题目没有给出定值的具体数值，因此也不能直接使用方法二。下面提供两种可行的思路。
+
+\medskip
+\noindent{\bfseries\color{structurecolor}思路一：先确定定值，再作差证明}
+
+我们可以先确定这个定值是多少，再按照方法二继续证明。那么，如何确定这个定值呢？由求根公式
+$x_1=\dfrac{-b+\sqrt{\Delta}}{2a}$，
+$x_2=\dfrac{-b-\sqrt{\Delta}}{2a}$
+可以看出，根式部分$\sqrt{\Delta}$无法与其他有理项合并。因此，可以比较原式分子与分母中$\sqrt{\Delta}$项的系数，从而判断这个定值。
+
+在本题中，分子$3x_1-3x_2$运算后的根式项为$6\sqrt{\Delta}$；分母中可能出现$\sqrt{\Delta}$的部分为$-x_1-4x_2$，运算后的根式项为$3\sqrt{\Delta}$。分子与分母中$\sqrt{\Delta}$项的系数之比为$2$，因此可以判断原式的定值为$2$。确定定值以后，再将原式与$2$作差，按照方法二将非对称式转化为对称式，最后利用韦达定理完成证明。
+
+\medskip
+\noindent{\bfseries\color{structurecolor}方法三：保留一根，整体代换}
+
+处理非对称韦达问题时，还可以利用
+$x_1=(x_1+x_2)-x_2$
+消去$x_1$，使整个式子中只保留$x_2$。当然，也可以消去$x_2$，只保留$x_1$。
+
+具体来说，式子中的$x_1x_2$可以直接利用韦达定理代入；对于非对称的加减部分，则利用$x_1=(x_1+x_2)-x_2$，将所有$x_1$换成$x_1+x_2$与$x_2$。随后合并所有不含$x_2$的部分，观察分子与分母之间是否存在倍数关系。对于本题，有
+\[
+\begin{aligned}
+\frac{3(x_1-x_2)}{x_1x_2-x_1-4x_2+4}
+&=\frac{3(x_1+x_2-x_2)-3x_2}
+{x_1x_2-(x_1+x_2-x_2)-4x_2+2}\\
+&=\frac{3(x_1+x_2)-6x_2}
+{x_1x_2-(x_1+x_2)-3x_2+4}\\
+&=\frac{\dfrac{96k^2}{3+4k^2}-6x_2}
+{\dfrac{64k^2-12}{3+4k^2}
+-\dfrac{32k^2}{3+4k^2}-3x_2+4}\\
+&=\frac{\dfrac{96k^2}{3+4k^2}-6x_2}
+{\dfrac{48k^2}{3+4k^2}-3x_2}
+=2.
+\end{aligned}
+\]
+
+因此，原式的值为定值$2$。
 
 \subsection{定值}
 定值问题，
-
-\subsection{非对称韦达}
-在前面的章节中，我们讲解了设直线运用韦达定理解决解析几何问题的思路，涉及的题目求出的结果全都是关于$x_1 + x_2, x_1x_2$或者$y_1y_2,y_1 + y_2$的对称结构，但是如果在一个题目中，我们最后计算的结果形如$$\frac{2my_1y_2 + 6y_1 -12y_2}{-my_1y_2 + 6y_1 -3y_2}$$此时的结果不是完全的对称式
-
 
 
 \subsection{定点}

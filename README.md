@@ -1,43 +1,90 @@
-<!-- Author : Dongsheng Deng & Liam Huang & Ran Wang-->
-<!-- Program Email: elegantlatex2e@gmail.com (inactive) & ranwang.osbert@outlook.com -->
+# 北京高考高三数学一轮复习讲义
 
-[Github](https://github.com/ElegantLaTeX/ElegantBook) | [CTAN](https://ctan.org/pkg/elegantbook) | [Download](https://github.com/ElegantLaTeX/ElegantBook/releases) | 
+本项目是一份使用 LaTeX 编写的高三数学一轮复习讲义，主要面向北京高考数学复习。内容按专题分章编写，将基础知识、主要题型和历年试题进行整理，便于课堂讲解、学生练习和后续补充。
 
-![License](https://img.shields.io/ctan/l/elegantbook.svg) ![CTAN Version](https://img.shields.io/ctan/v/elegantbook.svg) ![Github Version](https://img.shields.io/github/release/ElegantLaTeX/ElegantBook.svg) ![Repo Size](https://img.shields.io/github/repo-size/ElegantLaTeX/ElegantBook.svg)
+> 本项目仍在持续整理中，部分章节可能尚未完成。
 
--------
+## 主要内容
 
-# ElegantBook: 优美的 LaTeX 书籍模板 An Elegant LaTeX Template for Books 
+目前已经建立或正在整理的专题包括：
 
-ElegantBook 是为 LaTeX 书籍写作而设计的模板，由 [Ethan Deng](https://github.com/EthanDeng) 和 [Liam Huang](https://github.com/Liam0205) 创立，而后由 [Ethan Deng](https://github.com/EthanDeng)、[乙醇](https://github.com/syvshc)和[死抠](https://github.com/sikouhjw)维护。自2026年起，由[啸行](https://github.com/OsbertWang)负责维护和发行。如果你有其他问题、建议或者报告 bug，可以提交 issues 或者加入我们的 QQ 用户交流群：692108391。
+- 解析几何解答题；
+- 导数；
+- 三角函数与解三角形；
+- 立体几何；
+- 概率统计。
 
-ElegantBook is a template designed for LaTeX book writing, created by [Ethan Deng](https://github.com/EthanDeng) and [Liam Huang](https://github.com/Liam0205), and later maintained by [Ethan Deng](https://github.com/EthanDeng), [ethanol](https://github.com/syvshc), and [sikouhjw](https://github.com/sikouhjw). Since 2026, [Osbert Wang](https://github.com/OsbertWang) has been responsible for its maintenance and distribution. If you have any questions, suggestions, or need to report bugs, feel free to submit issues or join our QQ user group: 692108391.
+试题汇总文件中收录了部分北京各区期中、期末、一模、二模及高考题目，题目出处使用类似“2026海淀一模”的格式标注。
 
-**本模板自 2023 年 1 月 1 日起停止维护，并不建议使用，但鉴于用户群体庞大，自 2026 年起重新发布。为保证之前版本的用户仍能查阅说明文档，本说明文档保留了过往信息。**
+## 项目结构
 
-**This template was discontinued as of January 1, 2023, and its use was not recommended. However, due to its large user base, it has been re-released since 2026. To ensure that users of previous versions can still access the documentation, this documentation retains past information.**
+```text
+.
+├── elegantbook-cn.tex       # 整本讲义的主文件
+├── elegantbook.cls          # 根据讲义需求调整过的文档类
+├── chapters/                # 各专题的 TeX 源文件
+├── figure/ 和 image/       # 封面、标志和正文图片
+├── tmp/                     # 单文件编译结果（Git 忽略）
+└── Makefile                 # 整体及单文件编译命令
+```
 
-## 致谢 Acknowledgement
+## 编译方法
 
-特别感谢 [sikouhjw](https://github.com/sikouhjw) 和 [syvshc](https://github.com/syvshc) 长期以来对于 Github 上 issue 的快速回应，以及各个社区论坛对于 ElegantLaTeX 相关问题的回复。特别感谢 ChinaTeX 以及 [LaTeX 工作室](http://www.latexstudio.net/)对于本系列模板的大力宣传与推广。
+建议使用 TeX Live 2026 和 XeLaTeX。
 
-Thank [sikouhjw](https://github.com/sikouhjw) and [syvshc](https://github.com/syvshc) for their quick response to Github issues and continuously support work for ElegantLaTeX community. Thank ChinaTeX and [LaTeX Studio](http://www.latexstudio.net/) for their promotion. 
+### 编译整个工程
 
-## 协议 License
+```bash
+make build
+```
 
-本模板发布遵循 LaTeX 项目公共许可证 1.3 c 或更高版本。
-如果是衍生作品，请务必加入协议声明和模板信息（github、CTAN 地址）。
+也可以直接运行：
 
-This work is released under the LaTeX Project Public License, v1.3c or later.
-
-## 衍生品 Derivative Works
-
-+ [ElegantBookdown](https://github.com/XiangyunHuang/ElegantBookdown)：[XiangyunHuang](https://github.com/XiangyunHuang) 开发并维护的基于 ElegantBook 的 Bookdown 模板。
-+ [bookdownplus](https://github.com/pzhaonet/bookdownplus)：应网友要求，[pzhaonet](https://github.com/pzhaonet) 在 bookdownplus 收录了 ElegantPaper 模板，并为 Mac 做了字体适配。
-+ [PanBook](https://github.com/annProg/PanBook)：[annProg](https://github.com/annProg) 开发并维护的基于 Markdown 写作的工作流，收录了 ElegantBook 和 ElegantPaper 模板。
-
-
-```latex
-xelatex -interaction=nonstopmode elegantbook-cn.tex
+```bash
 xelatex -interaction=nonstopmode -halt-on-error elegantbook-cn.tex
 ```
+
+修改了目录或交叉引用后，通常需要连续编译两次。
+
+### 单独编译某个章节文件
+
+```bash
+make build chapters/导数/期中题目汇总.tex
+```
+
+上述命令的中间文件和 PDF 会保存到：
+
+```text
+tmp/导数/期中题目汇总/
+```
+
+也可以只传入文件名，但要求 `chapters` 中不存在同名文件：
+
+```bash
+make build 入题思路.tex
+```
+
+### 清理编译中间文件
+
+```bash
+make clean
+```
+
+## 致谢
+
+本项目的排版模板来源于 [ElegantBook](https://github.com/ElegantLaTeX/ElegantBook)，并在其基础上根据高中数学讲义的实际需求进行了修改。
+
+感谢 ElegantLaTeX 团队为社区提供 ElegantBook 这一美观、易用且具有良好可定制性的 LaTeX 书籍模板；感谢模板创建者 [Ethan Deng](https://github.com/EthanDeng) 和 [Liam Huang](https://github.com/Liam0205)，以及 [syvshc](https://github.com/syvshc)、[sikouhjw](https://github.com/sikouhjw)、[Osbert Wang](https://github.com/OsbertWang) 等维护者和所有贡献者的持续付出。没有他们的工作，本讲义的排版和维护将需要付出更多精力。
+
+- ElegantBook GitHub：<https://github.com/ElegantLaTeX/ElegantBook>
+- ElegantBook CTAN：<https://ctan.org/pkg/elegantbook>
+
+本项目是基于 ElegantBook 的个人讲义项目，不是 ElegantLaTeX 团队的官方项目。
+
+本讲义中的部分题目主要整理自 [组卷网](https://zujuan.xkw.com/) 和 [菁师帮](https://www.jingshibang.com/home/)。感谢两家平台长期以来为广大师生提供丰富的试题资源和教学参考，为本讲义的收集与整理提供了重要帮助，在此表示诚挚感谢！
+
+## 许可协议
+
+ElegantBook 模板依照 [LaTeX Project Public License 1.3c](https://www.latex-project.org/lppl/lppl-1-3c/) 或更高版本发布，本项目中由 ElegantBook 衍生的模板文件继续遵循该协议。详细内容见 [License](./License)。
+
+讲义中引用的试题、图片及其他第三方内容，其权利归原作者或原出版方所有。

@@ -217,8 +217,9 @@
     \xeCJKsetup{AutoFakeBold=true}
     }{\relax}
   
+  % 全工程正文段落统一取消首行缩进。
   \AfterEndPreamble{
-    \setlength\parindent{2\ccwd}}
+    \setlength\parindent{0pt}}
 }{\relax}
 
 \ifcsname heiti\endcsname
